@@ -4,6 +4,7 @@ import { JwtPayload } from "jsonwebtoken";
 
 const segredo = process.env.JWT_SECRET!;
 
+// Chamado no login
 export default function CriarToken(payload : object)
 {
     return jwt.sign(payload, segredo, {expiresIn: '1h'});

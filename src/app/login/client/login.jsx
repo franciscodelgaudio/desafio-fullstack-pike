@@ -18,7 +18,7 @@ export default function Login() {
         {
             document.cookie = `token=${token}; path=/;`;
             alert("Usuário logado com sucesso!");
-            router.push('/projeto');
+            router.push('/dashboard');
         }
         else alert("Usuário ou senha incorreto!");
     }

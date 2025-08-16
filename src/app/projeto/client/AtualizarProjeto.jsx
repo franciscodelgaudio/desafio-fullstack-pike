@@ -23,8 +23,8 @@ export default function AtualizarProjetoClient({ projeto, onEditado })
         </button>
 
         {aberto &&(
-      <div className="fixed inset-0 z-50 flex items-center justify-center border-red-100">
-        <div className="p-6 bg-white w-2/8 rounded-xl shadow-2xl border-1 border-gray-200">
+    <div className="fixed inset-0 z-50 grid place-items-center p-4">
+      <div className="relative w-full max-w-md rounded-2xl border bg-white p-6 shadow-2xl">
 
           <div className="flex flex-row justify-between items-center">
             <h1 className="p-3 font-bold text-2xl flex flex-col">Criar Projeto</h1>

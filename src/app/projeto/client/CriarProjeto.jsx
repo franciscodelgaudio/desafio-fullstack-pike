@@ -1,60 +1,59 @@
 "use client";
+import { CriarProjeto } from "@/app/projeto/server/actions";
 
-import {CriarProjeto} from "@/app/projeto/server/actions";
+export default function CriarProjetoClient({ aberto, setAberto, onCriado }) {
+  async function handleProjeto(e) {
+    e.preventDefault();
+    const dados = new FormData(e.currentTarget);
+    await CriarProjeto(dados);
+    setAberto(false);
+    onCriado?.();
+  }
 
-export default function CriarProjetoClient({aberto, setAberto, onCriado})
-{
-    async function handleProjeto(event)
-    {
-        event.preventDefault();
+  if (!aberto) return null;
 
-        const dados = new FormData(event.currentTarget);
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center p-4">
+      <div className="relative w-full max-w-md rounded-2xl border bg-white p-6 shadow-2xl">
+        <button
+          onClick={() => setAberto(false)}
+          className="absolute right-3 top-3 rounded-lg border px-3 py-1 text-sm hover:bg-red-200"
+          aria-label="Fechar"
+        >
+          X
+        </button>
 
-        await CriarProjeto(dados);
-        
-        setAberto(false);
-        onCriado();
-    }
+        <h1 className="mb-4 text-2xl font-bold">Criar Projeto</h1>
 
-    return (aberto &&
-      <div className="fixed inset-0 z-50 flex items-center justify-center border-red-100">
-        <div className="p-6 bg-white w-2/8 rounded-xl shadow-2xl border-1 border-gray-200">
-
-          <div className="flex flex-row justify-between items-center">
-            <h1 className="p-3 font-bold text-2xl flex flex-col">Criar Projeto</h1>
-            <div className="flex flex-col p-0">
-              <button onClick={()=>setAberto(false)} className="bg-white p-1 px-3 bg-white border-1 border-gray-300 font-bold rounded-xl cursor-pointer hover:bg-red-200">X</button>
-            </div>
+        <form onSubmit={handleProjeto} className="space-y-3">
+          <div>
+            <input
+              name="nomeProjeto"
+              type="text"
+              placeholder="Nome projeto"
+              className="w-full rounded-xl bg-gray-200 p-3"
+              required
+            />
           </div>
 
-        <form onSubmit={handleProjeto} className="items-center justify-center">
-            <div className="p-2">
-                <input
-                    name="nomeProjeto"
-                    type="text"
-                    placeholder="Nome projeto"
-                    className="bg-gray-200 rounded-xl p-3 w-100"
-                >
-                </input>
-            </div>
+          <div>
+            <textarea
+              name="descricaoProjeto"
+              placeholder="Descrição projeto"
+              className="h-48 w-full resize-y rounded-xl bg-gray-200 p-3"
+            />
+          </div>
 
-            <div className="p-2">
-                <input
-                    name="descricaoProjeto"
-                    type="text"
-                    placeholder="Descrição projeto"
-                    className="bg-gray-200 rounded-xl p-2 h-50 w-100"
-                >
-                </input>
-            </div>
-
-            <div className="grid">
-              <button type="submit" className="m-3 justify-self-end bg-blue-500 text-white rounded-md p-2 px-5 cursor-pointer hover:bg-blue-700">
-                Criar Projeto
-              </button>
-            </div>
+          <div className="grid">
+            <button
+              type="submit"
+              className="justify-self-end rounded-md bg-blue-500 px-5 py-2 text-white hover:bg-blue-700"
+            >
+              Criar Projeto
+            </button>
+          </div>
         </form>
-        </div>
-      </div>  
-    );
+      </div>
+    </div>
+  );
 }
